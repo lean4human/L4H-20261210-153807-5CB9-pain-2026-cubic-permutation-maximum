@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-153807-5CB9-pain-2026-cubic-permutation-maximum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a permutation $\\sigma\\in S_n$, define its signed cubic displacement by\n$$F_{3,n}(\\sigma)=\\sum_{k=1}^{n}\\bigl(k-\\sigma(k)\\bigr)^3.$$\nFor an integer $s$ with $1\\le s\\le\\lfloor n/2\\rfloor$, let $\\sigma_{n,s}$ be the permutation whose images, in order, are\n$$(s+1,s+2,\\ldots,n,s,s-1,\\ldots,1).$$\nProve that for every integer $n\\ge 2$ there is such an $s$ with $F_{3,n}(\\sigma)\\le F_{3,n}(\\sigma_{n,s})$ for every $\\sigma\\in S_n$.",
+          "title": "Pain’s conjecture on the cubic displacement maximum of permutations",
+          "value": "Equation (4) evaluates each candidate. This conjecture makes the largest of those values the exact maximum over all permutations."
+        },
+        "zh": {
+          "statement": "对排列 $\\sigma\\in S_n$，定义它的有符号位移立方和为\n$$F_{3,n}(\\sigma)=\\sum_{k=1}^{n}\\bigl(k-\\sigma(k)\\bigr)^3.$$\n对满足 $1\\le s\\le\\lfloor n/2\\rfloor$ 的整数 $s$，令 $\\sigma_{n,s}$ 的像依次为\n$$(s+1,s+2,\\ldots,n,s,s-1,\\ldots,1).$$\n证明对每个整数 $n\\ge 2$，都存在一个这样的 $s$，使得对所有 $\\sigma\\in S_n$ 都有 $F_{3,n}(\\sigma)\\le F_{3,n}(\\sigma_{n,s})$。",
+          "title": "Pain 关于排列有符号位移立方和最大值的猜想",
+          "value": "式（4）给出每个候选排列的得分。该猜想断言候选得分中的最大值就是所有排列上的精确最大值。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Pain"
+        ],
+        "locator": "§3.1, p. 7, the paragraph beginning “A brute-force numerical verification”, with the candidate family in equation (3) on p. 6. / 第 3.1 节第 7 页，以“A brute-force numerical verification”起首的段落，候选族见第 6 页式（3）。",
+        "path": "README.md",
+        "prior_credit": "Jean-Christophe Pain proposed the cubic candidate family and evaluated each candidate in equation (4). Trureturing’s PainCubicMaximum.result proves that a family member attains the global maximum for every size in the stated range.\n\nJean-Christophe Pain 提出三次幂情形的候选排列族，并在式（4）中给出各候选排列的得分。Trureturing 的 PainCubicMaximum.result 证明了题设范围内的每个规模都有一个候选排列达到全局最大值。",
+        "revision": "867d70aa43e037961740b886a4c332ed3cc64011",
+        "sha256": "e8da8aba7423758e349e93e0853c58e5e1796a82132bb2d0f863814fbf7fc00d"
+      },
+      "state": "preparing",
+      "target_digest": "5b7f4fd1bea47e7fbe2ae4a1e59cfb1328bb05608b7f1c28aa7d1a3a1344bea8"
+    }
+  }
 }
