@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a permutation $\\sigma\\in S_n$, define its signed cubic displacement by\n$$F_{3,n}(\\sigma)=\\sum_{k=1}^{n}\\bigl(k-\\sigma(k)\\bigr)^3.$$",
+      "id": "signed-score",
+      "lean_fragment": "def painCubicScore {n : ℕ} (p : Equiv.Perm (Fin n)) : ℤ :=\n  ∑ i : Fin n, ((i.val : ℤ) - (p i).val) ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $S_n$ consists of all bijections of $\\{1,\\ldots,n\\}$, and each difference $k-\\sigma(k)$ is evaluated in $\\mathbb{Z}$.",
+      "id": "permutation-domain",
+      "lean_fragment": "def painCubicScore {n : ℕ} (p : Equiv.Perm (Fin n)) : ℤ :=\n  ∑ i : Fin n, ((i.val : ℤ) - (p i).val) ^ 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $s$ with $1\\le s\\le\\lfloor n/2\\rfloor$, let $\\sigma_{n,s}$ be the permutation whose images, in order, are\n$$(s+1,s+2,\\ldots,n,s,s-1,\\ldots,1).$$",
+      "id": "candidate-family",
+      "lean_fragment": "def painCubicIsShiftReverse {n : ℕ} (s : ℕ) (p : Equiv.Perm (Fin n)) : Prop :=\n  ∀ i : Fin n, (p i).val = if i.val < n - s then i.val + s else n - 1 - i.val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The hypothesis $n\\ge 2$ makes the candidate range nonempty. For $n=1$ the sole permutation has score zero, as recorded in Table 1.",
+      "id": "size-and-parameter-bounds",
+      "lean_fragment": "  ∀ n : ℕ, 2 ≤ n →\n    ∃ s : ℕ, 1 ≤ s ∧ s ≤ n / 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every integer $n\\ge 2$ there is such an $s$ with $F_{3,n}(\\sigma)\\le F_{3,n}(\\sigma_{n,s})$ for every $\\sigma\\in S_n$.",
+      "id": "global-attainment",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    ∃ s : ℕ, 1 ≤ s ∧ s ≤ n / 2 ∧\n      ∃ p : Equiv.Perm (Fin n), painCubicIsShiftReverse s p ∧\n        ∀ q : Equiv.Perm (Fin n), painCubicScore q ≤ painCubicScore p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-867d70aa43e037961740b886a4c332ed3cc64011",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses attainment for every size of at least two by a single candidate per size that dominates every permutation.",
+      "credit": "Jean-Christophe Pain proposed the family and conjectured attainment in §3.1. The pinned Trureturing declaration proves attainment on the same range.",
+      "motivation": "Pain asks when a small explicit family captures the maximum of the signed cubic displacement sum over a full symmetric group.",
+      "statement": "For a permutation $\\sigma\\in S_n$, define its signed cubic displacement by\n$$F_{3,n}(\\sigma)=\\sum_{k=1}^{n}\\bigl(k-\\sigma(k)\\bigr)^3.$$\nFor an integer $s$ with $1\\le s\\le\\lfloor n/2\\rfloor$, let $\\sigma_{n,s}$ be the permutation whose images, in order, are\n$$(s+1,s+2,\\ldots,n,s,s-1,\\ldots,1).$$\nProve that for every integer $n\\ge 2$ there is such an $s$ with $F_{3,n}(\\sigma)\\le F_{3,n}(\\sigma_{n,s})$ for every $\\sigma\\in S_n$.",
+      "title": "Pain’s conjecture on the cubic displacement maximum of permutations"
+    },
+    "zh": {
+      "contribution": "对每个至少为二的规模，目标要求选出一个合乎参数范围的候选排列，使其分数支配同规模所有排列的分数。",
+      "credit": "Jean-Christophe Pain 在论文第 3.1 节给出候选族并提出取到性猜想。Trureturing 的固定声明证明了同一范围内的取到性。",
+      "motivation": "Pain 研究排列的有符号位移立方和，并问能否在显式给出的一族平移反转排列中找到全局最大值。",
+      "statement": "对排列 $\\sigma\\in S_n$，定义它的有符号位移立方和为\n$$F_{3,n}(\\sigma)=\\sum_{k=1}^{n}\\bigl(k-\\sigma(k)\\bigr)^3.$$\n对满足 $1\\le s\\le\\lfloor n/2\\rfloor$ 的整数 $s$，令 $\\sigma_{n,s}$ 的像依次为\n$$(s+1,s+2,\\ldots,n,s,s-1,\\ldots,1).$$\n证明对每个整数 $n\\ge 2$，都存在一个这样的 $s$，使得对所有 $\\sigma\\in S_n$ 都有 $F_{3,n}(\\sigma)\\le F_{3,n}(\\sigma_{n,s})$。",
+      "title": "Pain 关于排列有符号位移立方和最大值的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-153807-5CB9-pain-2026-cubic-permutation-maximum",
+  "review_scope": {
+    "boundary_cases": "The least included size is n = 2 and its candidate is the transposition. Table 1 records both permutations there with score zero and records the singleton separately.",
+    "correspondence": {
+      "conclusion": "The proposition asserts an admissible candidate that attains the global maximum in the signed cubic score by dominating every permutation of the given size.",
+      "correspondence": "The target quantifies over size first, then an admissible parameter and its candidate, followed by all competitors. The paper’s one-line description and Lean’s pointwise predicate specify the same candidate.",
+      "definitions": "Subtracting one from positions and images takes the paper’s symmetric group to Equiv.Perm (Fin n) and preserves signed displacement. The blocks convert to i+s and n−1−i.",
+      "hypotheses": "The size starts at two, and the natural number parameter satisfies 1 ≤ s ≤ n / 2. These are exactly the nonempty-family sizes and the paper’s floor bounds.",
+      "reviewer": "site-review-_N9sNDrQ21oPH-2m1rqRQdaEuNwJxo3Y7C12t0-yiQQ",
+      "scope": "The reviewed assertion is the signed cubic family-attainment claim. The paper also discusses the shape of all maximizers, optimal parameters, asymptotics and other odd powers at separate source locations.",
+      "source_statement": "Section 3.1, page 7, asserts tentatively after Table 1 that a member of the family attains the global cubic maximum. Page 6 gives the score and equation (3) gives the family."
+    },
+    "dependencies": "The frozen file imports Mathlib and defines both the score and the candidate predicate. The pinned Trureturing theorem supplies the positive proof through its second conjunct.",
+    "domains": "Sizes and shifts are natural numbers under their displayed bounds. Positions and images range over Fin n, and the score is a sum in ℤ.",
+    "nonvacuity": "For every included n, s = 1 satisfies the bounds and the candidate images form a bijection. The identity is among the universally quantified competitors.",
+    "preparer": "site-publication-867d70aa43e037961740b886a4c332ed3cc64011",
+    "reviewer": "site-review-_N9sNDrQ21oPH-2m1rqRQdaEuNwJxo3Y7C12t0-yiQQ",
+    "source_sha256": "e8da8aba7423758e349e93e0853c58e5e1796a82132bb2d0f863814fbf7fc00d",
+    "target_digest": "5b7f4fd1bea47e7fbe2ae4a1e59cfb1328bb05608b7f1c28aa7d1a3a1344bea8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Pain"
+    ],
+    "locator": "§3.1, p. 7, the paragraph beginning “A brute-force numerical verification”, with the candidate family in equation (3) on p. 6. / 第 3.1 节第 7 页，以“A brute-force numerical verification”起首的段落，候选族见第 6 页式（3）。",
+    "path": "README.md",
+    "prior_credit": "Jean-Christophe Pain proposed the cubic candidate family and evaluated each candidate in equation (4). Trureturing’s PainCubicMaximum.result proves that a family member attains the global maximum for every size in the stated range.\n\nJean-Christophe Pain 提出三次幂情形的候选排列族，并在式（4）中给出各候选排列的得分。Trureturing 的 PainCubicMaximum.result 证明了题设范围内的每个规模都有一个候选排列达到全局最大值。",
+    "revision": "867d70aa43e037961740b886a4c332ed3cc64011",
+    "sha256": "e8da8aba7423758e349e93e0853c58e5e1796a82132bb2d0f863814fbf7fc00d"
+  },
+  "source_digest": "e8da8aba7423758e349e93e0853c58e5e1796a82132bb2d0f863814fbf7fc00d",
+  "sources": {
+    "README.md": {
+      "sha256": "e8da8aba7423758e349e93e0853c58e5e1796a82132bb2d0f863814fbf7fc00d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- Signed cubic displacement on zero-based indices. -/\ndef painCubicScore {n : ℕ} (p : Equiv.Perm (Fin n)) : ℤ :=\n  ∑ i : Fin n, ((i.val : ℤ) - (p i).val) ^ 3\n\n/-- Pain's shift and reversal from equation (3) on zero-based indices. -/\ndef painCubicIsShiftReverse {n : ℕ} (s : ℕ) (p : Equiv.Perm (Fin n)) : Prop :=\n  ∀ i : Fin n, (p i).val = if i.val < n - s then i.val + s else n - 1 - i.val\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 2 ≤ n →\n    ∃ s : ℕ, 1 ≤ s ∧ s ≤ n / 2 ∧\n      ∃ p : Equiv.Perm (Fin n), painCubicIsShiftReverse s p ∧\n        ∀ q : Equiv.Perm (Fin n), painCubicScore q ≤ painCubicScore p\n",
+    "state": "preparing",
+    "target_digest": "5b7f4fd1bea47e7fbe2ae4a1e59cfb1328bb05608b7f1c28aa7d1a3a1344bea8"
+  },
+  "target_id": "proposition"
+}
