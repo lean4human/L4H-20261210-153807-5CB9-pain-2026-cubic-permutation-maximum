@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The unique permutation at n = 1 has one zero displacement. This score is defined there even though the attainment claim starts at n = 2.",
+      "clause": "signed-score",
+      "conclusion": "The score sums third powers of signed integer differences over the full index set, in the order k minus σ(k).",
+      "definitions": "Fin n indexes positions from zero. If i represents k−1, the image p i represents σ(k)−1. Their integer difference equals k−σ(k).",
+      "dependencies": "Mathlib supplies finite sums, permutation types and integer arithmetic. The score uses the definition given in §1 and specialized in §3.1.",
+      "hypotheses": "The argument is an Equiv.Perm (Fin n), which supplies a bijective image map at the same size n.",
+      "nonvacuity": "The identity is a permutation at every size, and the finite index set contains exactly n terms in the score.",
+      "quantifiers": "The sum visits each of the n positions once for every permutation at that size.",
+      "scope_and_credit": "Jean-Christophe Pain defined the displacement sum in §1 and specialized it to exponent three at the start of §3.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1 the transport identifies the sole permutation with the identity on Fin 1. The target guard restricts the family assertion to n ≥ 2.",
+      "clause": "permutation-domain",
+      "conclusion": "Reindexing transports each permutation and preserves each signed displacement, so the integer scores agree term by term.",
+      "definitions": "The bijection k ↦ k−1 transports the paper’s symmetric group to Equiv.Perm (Fin n). The cast makes subtraction and cubing integer operations.",
+      "dependencies": "Fin and Equiv.Perm give the finite domain and bijectivity. The ℤ codomain and the cast give the signed arithmetic used by Pain.",
+      "hypotheses": "The source uses a bijection from the index set to itself, exactly the structure carried by Equiv.Perm (Fin n).",
+      "nonvacuity": "The identity and, for n ≥ 2, the shift-and-reverse permutations give elements of this permutation domain.",
+      "quantifiers": "At a given size, the argument ranges over all permutations of the same n indices.",
+      "scope_and_credit": "The comparison domain is the entire symmetric group of Pain’s §1 and §3.1, including permutations outside the candidate family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first index of the reversed block the one-based image is s, and at the last index it is 1. At n = 2, s = 1 produces the transposition.",
+      "clause": "candidate-family",
+      "conclusion": "The two branches produce the initial increasing images s+1 through n and the final decreasing images s through 1 in one-based indexing.",
+      "definitions": "Writing i = k−1, the branch k ≤ n−s becomes i < n−s with image i+s. The other branch is n+1−k in the paper and becomes n−1−i after reindexing.",
+      "dependencies": "Fin n supplies i < n and the admissible bound supplies s ≤ n, so the natural subtractions in the branches encode the indicated indices.",
+      "hypotheses": "The target imposes 1 ≤ s and s ≤ n / 2 outside the shape predicate. Natural division by two is the floor in equation (3).",
+      "nonvacuity": "The two image blocks are disjoint and exhaust the n images. Every admissible s therefore specifies a genuine permutation.",
+      "quantifiers": "For a fixed n and admissible s, the displayed image is specified at every one of the n indices.",
+      "scope_and_credit": "Pain’s equation (3) gives the candidate images. Equation (4) evaluates their cubic scores in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1, the shift range is empty and Table 1 records the singleton score zero. At n = 2 the only admissible shift is 1.",
+      "clause": "size-and-parameter-bounds",
+      "conclusion": "The chosen shift must satisfy both bounds before the candidate permutation and its maximizing comparison are asserted.",
+      "definitions": "For natural n, n / 2 is integer division. The permissible integer shifts in the paper are exactly the natural numbers in the stated range.",
+      "dependencies": "Natural arithmetic gives n / 2 ≥ 1 under the size guard. Table 1 gives the source context for the omitted singleton.",
+      "hypotheses": "The guard 2 ≤ n is the size assumption for the attainment claim. It makes 1 ≤ s ≤ n / 2 feasible.",
+      "nonvacuity": "For every n ≥ 2 the guard holds on an unbounded collection of sizes, and s = 1 lies in the candidate range.",
+      "quantifiers": "The size is universally quantified and the positive shift parameter is chosen for that size.",
+      "scope_and_credit": "The size guard formalizes the nonempty range of Pain’s equation (3), while Table 1 records the singleton separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2, Table 1 includes the identity and the transposition with score zero. The transposition meets the candidate constraint and the weak inequality.",
+      "clause": "global-attainment",
+      "conclusion": "The witness itself belongs to the symmetric group and its score is at least the score of every permutation, which asserts attainment of the global maximum and permits ties.",
+      "definitions": "The candidate uses the shape predicate of equation (3). Each comparison uses the signed cubic score on the full symmetric group.",
+      "dependencies": "The target uses Mathlib and its two displayed definitions. The existing proof invokes the attainment component of the pinned Trureturing theorem.",
+      "hypotheses": "The only size restriction is n ≥ 2. Both bounds on s and the candidate shape are obligations on witnesses.",
+      "nonvacuity": "The witness range is nonempty for every allowed n, and the inequality compares with all permutations, including the identity and p itself.",
+      "quantifiers": "For every n ≥ 2, the target chooses s and a candidate p, and then compares p against every q. The choice is independent of the competitor.",
+      "scope_and_credit": "Pain states the family-attainment conjecture in the second paragraph after Table 1. Trureturing’s result proves this assertion in its second conjunct.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f35cb97b1aaa7fa39b1a95602334ab9f5407f3bf4c655d400024f5e8e0a560c9",
+  "repository": "lean4human/L4H-20261210-153807-5CB9-pain-2026-cubic-permutation-maximum",
+  "reviewer_operation": "site-review-_N9sNDrQ21oPH-2m1rqRQdaEuNwJxo3Y7C12t0-yiQQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Read §1 and §3.1 of Pain’s journal version together with Table 1 and the discussion that follows it. Equation (3) and its one-line expansion define the family, and §3.1 fixes the signed cubic score. The second paragraph after Table 1 conjectures that at every size with admissible shifts a member attains the global maximum. The frozen statement and Lean target account for the bijection domain, signed integer cubes, the full candidate parameter range, the size guard and the comparison with every competitor. Equation (4) evaluates a candidate and Table 1 supplies finite evidence. The other extremal and asymptotic questions have separate source coordinates.",
+  "source_digest": "e8da8aba7423758e349e93e0853c58e5e1796a82132bb2d0f863814fbf7fc00d",
+  "target_id": "proposition"
+}

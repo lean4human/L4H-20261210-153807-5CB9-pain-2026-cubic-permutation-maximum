@@ -24,6 +24,30 @@
           "value": "式（4）给出每个候选排列的得分。该猜想断言候选得分中的最大值就是所有排列上的精确最大值。"
         }
       },
+      "review": {
+        "boundary_cases": "The least included size is n = 2 and its candidate is the transposition. Table 1 records both permutations there with score zero and records the singleton separately.",
+        "correspondence": {
+          "conclusion": "The proposition asserts an admissible candidate that attains the global maximum in the signed cubic score by dominating every permutation of the given size.",
+          "correspondence": "The target quantifies over size first, then an admissible parameter and its candidate, followed by all competitors. The paper’s one-line description and Lean’s pointwise predicate specify the same candidate.",
+          "definitions": "Subtracting one from positions and images takes the paper’s symmetric group to Equiv.Perm (Fin n) and preserves signed displacement. The blocks convert to i+s and n−1−i.",
+          "hypotheses": "The size starts at two, and the natural number parameter satisfies 1 ≤ s ≤ n / 2. These are exactly the nonempty-family sizes and the paper’s floor bounds.",
+          "reviewer": "site-review-_N9sNDrQ21oPH-2m1rqRQdaEuNwJxo3Y7C12t0-yiQQ",
+          "scope": "The reviewed assertion is the signed cubic family-attainment claim. The paper also discusses the shape of all maximizers, optimal parameters, asymptotics and other odd powers at separate source locations.",
+          "source_statement": "Section 3.1, page 7, asserts tentatively after Table 1 that a member of the family attains the global cubic maximum. Page 6 gives the score and equation (3) gives the family."
+        },
+        "dependencies": "The frozen file imports Mathlib and defines both the score and the candidate predicate. The pinned Trureturing theorem supplies the positive proof through its second conjunct.",
+        "domains": "Sizes and shifts are natural numbers under their displayed bounds. Positions and images range over Fin n, and the score is a sum in ℤ.",
+        "evidence": {
+          "audit_sha256": "2441db523f6ef4473af5784d2e052aacc8b6fea2fa61e487189c4e8cdd464d68",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f35cb97b1aaa7fa39b1a95602334ab9f5407f3bf4c655d400024f5e8e0a560c9"
+        },
+        "nonvacuity": "For every included n, s = 1 satisfies the bounds and the candidate images form a bijection. The identity is among the universally quantified competitors.",
+        "preparer": "site-publication-867d70aa43e037961740b886a4c332ed3cc64011",
+        "reviewer": "site-review-_N9sNDrQ21oPH-2m1rqRQdaEuNwJxo3Y7C12t0-yiQQ",
+        "source_sha256": "e8da8aba7423758e349e93e0853c58e5e1796a82132bb2d0f863814fbf7fc00d",
+        "target_digest": "5b7f4fd1bea47e7fbe2ae4a1e59cfb1328bb05608b7f1c28aa7d1a3a1344bea8"
+      },
       "source": {
         "authors": [
           "Jean-Christophe Pain"
@@ -34,7 +58,7 @@
         "revision": "867d70aa43e037961740b886a4c332ed3cc64011",
         "sha256": "e8da8aba7423758e349e93e0853c58e5e1796a82132bb2d0f863814fbf7fc00d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5b7f4fd1bea47e7fbe2ae4a1e59cfb1328bb05608b7f1c28aa7d1a3a1344bea8"
     }
   }
